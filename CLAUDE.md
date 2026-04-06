@@ -21,7 +21,7 @@ Daily Tracker — a minimal personal habit tracker for avoiding "zero days". Tra
 ## Project Structure
 
 - `app/` — Next.js App Router (single page app)
-- `components/` — HabitCard, DailyScore, ReflectionBox, WakeModePanel, WeeklyGrid
+- `components/` — HabitCard, DailyScore, ReflectionBox, WakeModePanel, WeeklyGrid, MonthlyView
 - `lib/types.ts` — Data model, constants, helpers
 - `lib/storage.ts` — localStorage hook and utilities
 
@@ -37,6 +37,7 @@ All data stored under localStorage key `"daily-tracker"`, keyed by date (`YYYY-M
 
 ## Quality Checks
 
+- After any change, run `npm run lint` and verify it passes with no errors or warnings
 - After any change, verify it does not introduce unnecessary re-renders or performance regressions
 - Keep localStorage reads/writes minimal — avoid reading on every keystroke if avoidable
 - Prefer passing props over re-reading storage when data is already available in a parent

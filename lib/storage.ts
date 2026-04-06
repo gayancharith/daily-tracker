@@ -33,10 +33,17 @@ function saveAll(data: Record<string, DayData>) {
 
 export function useHabitStore(date: Date) {
   const key = getDateKey(date);
+  const [prevKey, setPrevKey] = useState(key);
   const [dayData, setDayData] = useState<DayData>(() => {
     const all = loadAll();
     return all[key] ? sanitizeDayData(all[key]) : createEmptyDay();
   });
+
+  if (prevKey !== key) {
+    setPrevKey(key);
+    const all = loadAll();
+    setDayData(all[key] ? sanitizeDayData(all[key]) : createEmptyDay());
+  }
 
   const update = useCallback(
     (updater: (prev: DayData) => DayData) => {
@@ -69,6 +76,20 @@ export function loadWeekData(today: Date): { key: string; data: DayData }[] {
     days.push({ key: k, data: all[k] ?? createEmptyDay() });
   }
   return days;
+}
+
+export function loadMonthData(
+  year: number,
+  month: number,
+): Record<string, DayData> {
+  const all = loadAll();
+  const result: Record<string, DayData> = {};
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  for (let d = 1; d <= daysInMonth; d++) {
+    const k = getDateKey(new Date(year, month, d));
+    if (all[k]) result[k] = all[k];
+  }
+  return result;
 }
 
 export function getStreak(today: Date): number {
