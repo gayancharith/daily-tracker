@@ -10,20 +10,15 @@ interface WeekDay {
 }
 
 function StatusDot({ status }: { status: string | null }) {
+  const base = "inline-block h-3 w-3 rounded-full transition-all duration-300";
   if (status === "done")
-    return (
-      <span className="inline-block h-2.5 w-2.5 rounded-full bg-emerald-500" />
-    );
+    return <span className={`${base} bg-emerald-400 shadow-sm shadow-emerald-200 dark:shadow-none`} />;
   if (status === "partial")
-    return (
-      <span className="inline-block h-2.5 w-2.5 rounded-full bg-amber-500" />
-    );
+    return <span className={`${base} bg-amber-400 shadow-sm shadow-amber-200 dark:shadow-none`} />;
   if (status === "missed")
-    return (
-      <span className="inline-block h-2.5 w-2.5 rounded-full bg-red-400" />
-    );
+    return <span className={`${base} bg-red-300`} />;
   return (
-    <span className="inline-block h-2.5 w-2.5 rounded-full bg-gray-200 dark:bg-gray-600" />
+    <span className={`${base} bg-gray-100 dark:bg-gray-700`} />
   );
 }
 
@@ -36,7 +31,11 @@ function formatDay(key: string): string {
   });
 }
 
-export default function WeeklyGrid() {
+interface WeeklyGridProps {
+  refreshKey?: unknown;
+}
+
+export default function WeeklyGrid({ refreshKey }: WeeklyGridProps) {
   const [week, setWeek] = useState<WeekDay[]>([]);
   const [streak, setStreak] = useState(0);
 
@@ -44,7 +43,7 @@ export default function WeeklyGrid() {
     const today = new Date();
     setWeek(loadWeekData(today));
     setStreak(getStreak(today));
-  }, []);
+  }, [refreshKey]);
 
   if (week.length === 0) return null;
 
@@ -57,45 +56,52 @@ export default function WeeklyGrid() {
 
   return (
     <div className="space-y-4">
-      <h2 className="text-lg font-semibold text-gray-800 dark:text-gray-200">
+      <h2 className="text-base font-semibold tracking-tight text-gray-700 dark:text-gray-300">
         Weekly Overview
       </h2>
 
       {/* Grid */}
-      <div className="overflow-x-auto rounded-xl border-2 border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-800">
+      <div className="overflow-x-auto rounded-2xl border border-gray-100 bg-white shadow-sm dark:border-gray-700/60 dark:bg-gray-800/80">
         <table className="w-full text-sm">
           <thead>
-            <tr className="border-b border-gray-100 dark:border-gray-700">
-              <th className="p-2 text-left text-xs font-medium text-gray-500 dark:text-gray-400">
+            <tr className="border-b border-gray-50 dark:border-gray-700/50">
+              <th className="px-3 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500">
                 Day
               </th>
               {HABIT_KEYS.map((k) => (
-                <th key={k} className="p-2 text-center text-base" title={k}>
+                <th key={k} className="px-2 py-3 text-center text-base" title={k}>
                   {HABIT_ICONS[k]}
                 </th>
               ))}
-              <th className="p-2 text-center text-xs font-medium text-gray-500 dark:text-gray-400">
+              <th className="px-3 py-3 text-center text-[10px] font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500">
                 Score
               </th>
             </tr>
           </thead>
           <tbody>
-            {week.map((day) => {
+            {week.map((day, i) => {
               const score = getDayScore(day.data.habits);
+              const isToday = i === week.length - 1;
               return (
                 <tr
                   key={day.key}
-                  className="border-b border-gray-50 last:border-0 dark:border-gray-700/50"
+                  className={`border-b border-gray-50/80 last:border-0 transition-colors duration-200 dark:border-gray-700/30 ${
+                    isToday ? "bg-blue-50/40 dark:bg-blue-900/10" : ""
+                  }`}
                 >
-                  <td className="whitespace-nowrap p-2 text-xs text-gray-600 dark:text-gray-400">
-                    {formatDay(day.key)}
+                  <td className="whitespace-nowrap px-3 py-2.5 text-xs text-gray-500 dark:text-gray-400">
+                    {isToday ? (
+                      <span className="font-semibold text-blue-600 dark:text-blue-400">Today</span>
+                    ) : (
+                      formatDay(day.key)
+                    )}
                   </td>
                   {HABIT_KEYS.map((k) => (
-                    <td key={k} className="p-2 text-center">
+                    <td key={k} className="px-2 py-2.5 text-center">
                       <StatusDot status={day.data.habits[k]} />
                     </td>
                   ))}
-                  <td className="p-2 text-center text-xs font-semibold text-gray-700 dark:text-gray-300">
+                  <td className="px-3 py-2.5 text-center text-xs font-semibold text-gray-600 dark:text-gray-400">
                     {score}/5
                   </td>
                 </tr>
@@ -107,44 +113,48 @@ export default function WeeklyGrid() {
 
       {/* Stats */}
       <div className="grid grid-cols-3 gap-3">
-        <div className="rounded-xl border-2 border-gray-200 bg-white p-3 text-center dark:border-gray-700 dark:bg-gray-800">
-          <p className="text-xs text-gray-500 dark:text-gray-400">
-            Wins This Week
+        <div className="rounded-2xl border border-gray-100 bg-white p-4 text-center shadow-sm dark:border-gray-700/60 dark:bg-gray-800/80">
+          <p className="text-[10px] font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500">
+            Wins
           </p>
-          <p className="text-xl font-bold text-emerald-600 dark:text-emerald-400">
+          <p className="mt-1 text-2xl font-bold tracking-tight text-emerald-500 dark:text-emerald-400">
             {totalDone}
           </p>
-          <p className="text-xs text-gray-400 dark:text-gray-500">
-            habits completed
+          <p className="text-[10px] text-gray-300 dark:text-gray-600">
+            completed
           </p>
         </div>
-        <div className="rounded-xl border-2 border-gray-200 bg-white p-3 text-center dark:border-gray-700 dark:bg-gray-800">
-          <p className="text-xs text-gray-500 dark:text-gray-400">Best Day</p>
-          <p className="text-sm font-semibold text-gray-700 dark:text-gray-300">
+        <div className="rounded-2xl border border-gray-100 bg-white p-4 text-center shadow-sm dark:border-gray-700/60 dark:bg-gray-800/80">
+          <p className="text-[10px] font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500">
+            Best Day
+          </p>
+          <p className="mt-1 text-sm font-semibold text-gray-600 dark:text-gray-300">
             {bestDay ? formatDay(bestDay.key) : "—"}
           </p>
-          <p className="text-xs text-gray-400 dark:text-gray-500">
+          <p className="text-[10px] text-gray-300 dark:text-gray-600">
             {bestScore}/5
           </p>
         </div>
-        <div className="rounded-xl border-2 border-gray-200 bg-white p-3 text-center dark:border-gray-700 dark:bg-gray-800">
-          <p className="text-xs text-gray-500 dark:text-gray-400">
-            Current Streak
+        <div className="rounded-2xl border border-gray-100 bg-white p-4 text-center shadow-sm dark:border-gray-700/60 dark:bg-gray-800/80">
+          <p className="text-[10px] font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500">
+            Streak
           </p>
-          <p className="text-xl font-bold text-indigo-600 dark:text-indigo-400">
+          <p className="mt-1 text-2xl font-bold tracking-tight text-indigo-500 dark:text-indigo-400">
             {streak}
           </p>
-          <p className="text-xs text-gray-400 dark:text-gray-500">
+          <p className="text-[10px] text-gray-300 dark:text-gray-600">
             {streak === 1 ? "day" : "days"}
           </p>
         </div>
       </div>
-      <div className="rounded-xl border-2 border-gray-200 bg-white p-3 text-center dark:border-gray-700 dark:bg-gray-800">
-        <p className="text-xs text-gray-500 dark:text-gray-400">Hardest Day</p>
-        <p className="text-sm font-semibold text-gray-700 dark:text-gray-300">
+      <div className="rounded-2xl border border-gray-100 bg-white p-4 text-center shadow-sm dark:border-gray-700/60 dark:bg-gray-800/80">
+        <p className="text-[10px] font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500">
+          Hardest Day
+        </p>
+        <p className="mt-1 text-sm font-semibold text-gray-600 dark:text-gray-300">
           {worstDay ? formatDay(worstDay.key) : "—"}
         </p>
-        <p className="text-xs text-gray-400 dark:text-gray-500">
+        <p className="text-[10px] text-gray-300 dark:text-gray-600">
           {worstScore}/5
         </p>
       </div>
