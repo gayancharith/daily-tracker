@@ -57,7 +57,11 @@ export default function Home() {
       {/* Habits */}
       <div className="space-y-3">
         {HABIT_KEYS.map((key, i) => (
-          <div key={key} className="animate-fade-in" style={{ animationDelay: `${i * 60}ms` }}>
+          <div
+            key={key}
+            className="animate-fade-in"
+            style={{ animationDelay: `${i * 60}ms` }}
+          >
             <HabitCard
               habitKey={key}
               status={dayData.habits[key]}

@@ -12,14 +12,19 @@ interface WeekDay {
 function StatusDot({ status }: { status: string | null }) {
   const base = "inline-block h-3 w-3 rounded-full transition-all duration-300";
   if (status === "done")
-    return <span className={`${base} bg-emerald-400 shadow-sm shadow-emerald-200 dark:shadow-none`} />;
+    return (
+      <span
+        className={`${base} bg-emerald-400 shadow-sm shadow-emerald-200 dark:shadow-none`}
+      />
+    );
   if (status === "partial")
-    return <span className={`${base} bg-amber-400 shadow-sm shadow-amber-200 dark:shadow-none`} />;
-  if (status === "missed")
-    return <span className={`${base} bg-red-300`} />;
-  return (
-    <span className={`${base} bg-gray-100 dark:bg-gray-700`} />
-  );
+    return (
+      <span
+        className={`${base} bg-amber-400 shadow-sm shadow-amber-200 dark:shadow-none`}
+      />
+    );
+  if (status === "missed") return <span className={`${base} bg-red-300`} />;
+  return <span className={`${base} bg-gray-100 dark:bg-gray-700`} />;
 }
 
 function formatDay(key: string): string {
@@ -69,7 +74,11 @@ export default function WeeklyGrid({ refreshKey }: WeeklyGridProps) {
                 Day
               </th>
               {HABIT_KEYS.map((k) => (
-                <th key={k} className="px-2 py-3 text-center text-base" title={k}>
+                <th
+                  key={k}
+                  className="px-2 py-3 text-center text-base"
+                  title={k}
+                >
                   {HABIT_ICONS[k]}
                 </th>
               ))}
@@ -91,7 +100,9 @@ export default function WeeklyGrid({ refreshKey }: WeeklyGridProps) {
                 >
                   <td className="whitespace-nowrap px-3 py-2.5 text-xs text-gray-500 dark:text-gray-400">
                     {isToday ? (
-                      <span className="font-semibold text-blue-600 dark:text-blue-400">Today</span>
+                      <span className="font-semibold text-blue-600 dark:text-blue-400">
+                        Today
+                      </span>
                     ) : (
                       formatDay(day.key)
                     )}

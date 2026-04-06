@@ -12,7 +12,8 @@ const statusStyles: Record<string, string> = {
   done: "bg-emerald-50 dark:bg-emerald-900/30 border-emerald-200 dark:border-emerald-800 shadow-emerald-100/50 dark:shadow-emerald-900/20",
   partial:
     "bg-amber-50 dark:bg-amber-900/30 border-amber-200 dark:border-amber-800 shadow-amber-100/50 dark:shadow-amber-900/20",
-  missed: "bg-red-50 dark:bg-red-900/30 border-red-200 dark:border-red-800 shadow-red-100/50 dark:shadow-red-900/20",
+  missed:
+    "bg-red-50 dark:bg-red-900/30 border-red-200 dark:border-red-800 shadow-red-100/50 dark:shadow-red-900/20",
 };
 
 const buttonBase =
