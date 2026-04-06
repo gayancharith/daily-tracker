@@ -1,7 +1,13 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { DayData, createEmptyDay, getDateKey } from "./types";
+import {
+  DayData,
+  createEmptyDay,
+  getDateKey,
+  sanitizeDayData,
+  sanitizeStore,
+} from "./types";
 
 const STORAGE_KEY = "daily-tracker";
 
@@ -9,14 +15,20 @@ function loadAll(): Record<string, DayData> {
   if (typeof window === "undefined") return {};
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? JSON.parse(raw) : {};
+    if (!raw) return {};
+    const parsed: unknown = JSON.parse(raw);
+    return sanitizeStore(parsed);
   } catch {
     return {};
   }
 }
 
 function saveAll(data: Record<string, DayData>) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  } catch {
+    // Storage full or unavailable — fail silently
+  }
 }
 
 export function useHabitStore(date: Date) {
@@ -25,7 +37,7 @@ export function useHabitStore(date: Date) {
 
   useEffect(() => {
     const all = loadAll();
-    setDayData(all[key] ?? createEmptyDay());
+    setDayData(all[key] ? sanitizeDayData(all[key]) : createEmptyDay());
   }, [key]);
 
   const update = useCallback(
