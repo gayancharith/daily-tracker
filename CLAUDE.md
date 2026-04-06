@@ -37,6 +37,12 @@ All data stored under localStorage key `"daily-tracker"`, keyed by date (`YYYY-M
 - All components are client components (`'use client'`)
 - Dark mode via `prefers-color-scheme`
 
+## Gotchas
+
+- **Hydration**: `new Date()` in render body causes SSR mismatch. Use `useSyncExternalStore(emptySubscribe, () => true, () => false)` for mounted checks — not `useEffect` + `setState`
+- **Lint**: `react-hooks/set-state-in-effect` rule blocks `setState` inside `useEffect`. To sync state on prop/key change, use React's "adjust state during render" pattern with a tracked previous value
+- **Testing**: Vitest + happy-dom (not jsdom — jsdom has ESM/CJS issues with current Node). `globals: true` is set so `vi` works without import. happy-dom renders duplicate text nodes — use `getAllByText`/`getAllByRole` instead of `getByText`
+
 ## Quality Checks
 
 - After any change, run `npm run lint` and verify it passes with no errors or warnings
