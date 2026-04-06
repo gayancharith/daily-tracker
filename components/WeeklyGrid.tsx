@@ -1,13 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { DayData, HABIT_KEYS, HABIT_ICONS, getDayScore } from "@/lib/types";
+import { useMemo } from "react";
+import { HABIT_KEYS, HABIT_ICONS, getDayScore } from "@/lib/types";
 import { loadWeekData, getStreak } from "@/lib/storage";
-
-interface WeekDay {
-  key: string;
-  data: DayData;
-}
 
 function StatusDot({ status }: { status: string | null }) {
   const base = "inline-block h-3 w-3 rounded-full transition-all duration-300";
@@ -41,14 +36,11 @@ interface WeeklyGridProps {
 }
 
 export default function WeeklyGrid({ refreshKey }: WeeklyGridProps) {
-  const [week, setWeek] = useState<WeekDay[]>([]);
-  const [streak, setStreak] = useState(0);
-
-  useEffect(() => {
-    const today = new Date();
-    setWeek(loadWeekData(today));
-    setStreak(getStreak(today));
-  }, [refreshKey]);
+  const today = new Date();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const week = useMemo(() => loadWeekData(today), [refreshKey]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const streak = useMemo(() => getStreak(today), [refreshKey]);
 
   if (week.length === 0) return null;
 

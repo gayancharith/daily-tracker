@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useCallback } from "react";
 import {
   DayData,
   createEmptyDay,
@@ -33,12 +33,10 @@ function saveAll(data: Record<string, DayData>) {
 
 export function useHabitStore(date: Date) {
   const key = getDateKey(date);
-  const [dayData, setDayData] = useState<DayData>(createEmptyDay);
-
-  useEffect(() => {
+  const [dayData, setDayData] = useState<DayData>(() => {
     const all = loadAll();
-    setDayData(all[key] ? sanitizeDayData(all[key]) : createEmptyDay());
-  }, [key]);
+    return all[key] ? sanitizeDayData(all[key]) : createEmptyDay();
+  });
 
   const update = useCallback(
     (updater: (prev: DayData) => DayData) => {
