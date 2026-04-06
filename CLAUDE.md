@@ -17,6 +17,8 @@ Daily Tracker — a minimal personal habit tracker for avoiding "zero days". Tra
 - `npm run dev` — start dev server
 - `npm run build` — production build
 - `npm run lint` — lint
+- `npm test` — run unit tests (Vitest)
+- `npm run test:watch` — run tests in watch mode
 
 ## Project Structure
 
@@ -38,6 +40,7 @@ All data stored under localStorage key `"daily-tracker"`, keyed by date (`YYYY-M
 ## Quality Checks
 
 - After any change, run `npm run lint` and verify it passes with no errors or warnings
+- After any change, run `npm test` and verify all tests pass
 - After any change, verify it does not introduce unnecessary re-renders or performance regressions
 - Keep localStorage reads/writes minimal — avoid reading on every keystroke if avoidable
 - Prefer passing props over re-reading storage when data is already available in a parent
