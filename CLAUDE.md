@@ -1,1 +1,36 @@
-@AGENTS.md
+# CLAUDE.md
+
+## Project Overview
+
+Daily Tracker — a minimal personal habit tracker for avoiding "zero days". Tracks 5 daily habits with done/partial/missed status. No backend, no auth — all data in localStorage.
+
+## Tech Stack
+
+- Next.js 16 (App Router)
+- React 19, TypeScript 5
+- Tailwind CSS 4
+- localStorage for persistence
+- No backend or database
+
+## Commands
+
+- `npm run dev` — start dev server
+- `npm run build` — production build
+- `npm run lint` — lint
+
+## Project Structure
+
+- `app/` — Next.js App Router (single page app)
+- `components/` — HabitCard, DailyScore, ReflectionBox, WakeModePanel, WeeklyGrid
+- `lib/types.ts` — Data model, constants, helpers
+- `lib/storage.ts` — localStorage hook and utilities
+
+## Data Model
+
+All data stored under localStorage key `"daily-tracker"`, keyed by date (`YYYY-MM-DD`). Each day has: wakeMode, 5 habit statuses, and a reflection string.
+
+## Code Conventions
+
+- ESLint with `eslint-config-next`
+- All components are client components (`'use client'`)
+- Dark mode via `prefers-color-scheme`
