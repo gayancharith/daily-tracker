@@ -16,11 +16,13 @@ function scoreColor(score: number): string {
 }
 
 interface MonthlyViewProps {
+  selectedDate: Date;
   onSelectDate: (date: Date) => void;
   refreshKey?: unknown;
 }
 
 export default function MonthlyView({
+  selectedDate,
   onSelectDate,
   refreshKey,
 }: MonthlyViewProps) {
@@ -36,6 +38,7 @@ export default function MonthlyView({
   );
 
   const todayKey = getDateKey(now);
+  const selectedKey = getDateKey(selectedDate);
   const daysInMonth = new Date(year, month + 1, 0).getDate();
   const firstDow = new Date(year, month, 1).getDay();
 
@@ -125,6 +128,7 @@ export default function MonthlyView({
             const score = data ? getDayScore(data.habits) : 0;
             const hasData = !!data;
             const isToday = dateKey === todayKey;
+            const isSelected = dateKey === selectedKey;
 
             return (
               <button
@@ -136,7 +140,7 @@ export default function MonthlyView({
                     ? "cursor-not-allowed opacity-30"
                     : "cursor-pointer hover:ring-2 hover:ring-blue-300 dark:hover:ring-blue-600"
                 } ${
-                  isToday ? "ring-2 ring-blue-400 dark:ring-blue-500" : ""
+                  isSelected ? "ring-2 ring-blue-400 dark:ring-blue-500" : ""
                 } ${hasData ? scoreColor(score) : "bg-gray-50 dark:bg-gray-800/40"}`}
                 title={`${dateKey}: ${score}/5`}
               >
@@ -144,7 +148,9 @@ export default function MonthlyView({
                   className={`text-[11px] font-medium ${
                     isToday
                       ? "text-blue-700 dark:text-blue-300"
-                      : "text-gray-600 dark:text-gray-400"
+                      : isSelected
+                        ? "text-blue-600 dark:text-blue-400"
+                        : "text-gray-600 dark:text-gray-400"
                   }`}
                 >
                   {day}
@@ -153,6 +159,9 @@ export default function MonthlyView({
                   <span className="text-[9px] font-bold text-gray-500 dark:text-gray-400">
                     {score}
                   </span>
+                )}
+                {isToday && (
+                  <span className="absolute bottom-0.5 h-1 w-1 rounded-full bg-blue-500 dark:bg-blue-400" />
                 )}
               </button>
             );

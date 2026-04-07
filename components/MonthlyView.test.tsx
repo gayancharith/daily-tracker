@@ -3,20 +3,22 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import MonthlyView from "./MonthlyView";
 
+const today = new Date();
+
 beforeEach(() => {
   localStorage.clear();
 });
 
 describe("MonthlyView", () => {
   it("renders weekday headers", () => {
-    render(<MonthlyView onSelectDate={() => {}} />);
+    render(<MonthlyView selectedDate={today} onSelectDate={() => {}} />);
     expect(screen.getByText("Sun")).toBeInTheDocument();
     expect(screen.getByText("Mon")).toBeInTheDocument();
     expect(screen.getByText("Sat")).toBeInTheDocument();
   });
 
   it("renders the current month name", () => {
-    render(<MonthlyView onSelectDate={() => {}} />);
+    render(<MonthlyView selectedDate={today} onSelectDate={() => {}} />);
     const now = new Date();
     const monthLabel = now.toLocaleDateString("en-US", {
       month: "long",
@@ -26,7 +28,7 @@ describe("MonthlyView", () => {
   });
 
   it("renders day numbers for the current month", () => {
-    render(<MonthlyView onSelectDate={() => {}} />);
+    render(<MonthlyView selectedDate={today} onSelectDate={() => {}} />);
     // Day 15 should exist as a button
     const buttons = screen.getAllByRole("button");
     const day15 = buttons.find((b) => b.textContent?.includes("15"));
@@ -34,7 +36,7 @@ describe("MonthlyView", () => {
   });
 
   it("renders prev and next buttons", () => {
-    render(<MonthlyView onSelectDate={() => {}} />);
+    render(<MonthlyView selectedDate={today} onSelectDate={() => {}} />);
     const buttons = screen.getAllByRole("button");
     expect(buttons.some((b) => b.textContent?.includes("Prev"))).toBe(true);
     expect(buttons.some((b) => b.textContent?.includes("Next"))).toBe(true);
@@ -42,7 +44,7 @@ describe("MonthlyView", () => {
 
   it("navigates to previous month", async () => {
     const user = userEvent.setup();
-    render(<MonthlyView onSelectDate={() => {}} />);
+    render(<MonthlyView selectedDate={today} onSelectDate={() => {}} />);
 
     const buttons = screen.getAllByRole("button");
     const prevBtn = buttons.find((b) => b.textContent?.includes("Prev"))!;
@@ -59,7 +61,7 @@ describe("MonthlyView", () => {
   it("calls onSelectDate when a day is clicked", async () => {
     const user = userEvent.setup();
     const onSelect = vi.fn();
-    render(<MonthlyView onSelectDate={onSelect} />);
+    render(<MonthlyView selectedDate={today} onSelectDate={onSelect} />);
 
     // Find a day button (day 2 to avoid ambiguity)
     const buttons = screen.getAllByRole("button");
@@ -72,7 +74,7 @@ describe("MonthlyView", () => {
   });
 
   it("renders the color legend", () => {
-    render(<MonthlyView onSelectDate={() => {}} />);
+    render(<MonthlyView selectedDate={today} onSelectDate={() => {}} />);
     expect(screen.getAllByText("Less").length).toBeGreaterThan(0);
     expect(screen.getAllByText("More").length).toBeGreaterThan(0);
   });

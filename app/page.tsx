@@ -133,7 +133,11 @@ export default function Home() {
       </div>
 
       {/* Monthly Overview */}
-      <MonthlyView onSelectDate={setSelectedDate} refreshKey={dayData} />
+      <MonthlyView
+        selectedDate={selectedDate}
+        onSelectDate={setSelectedDate}
+        refreshKey={dayData}
+      />
     </div>
   );
 }
